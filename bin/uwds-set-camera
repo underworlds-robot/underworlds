@@ -1,0 +1,54 @@
+#!/usr/bin/env python
+#-*- coding: UTF-8 -*-
+
+import re
+import math
+import numpy
+import underworlds
+from underworlds.helpers import transformations
+from underworlds.types import CAMERA,Node
+from underworlds.tools.loader import ModelLoader
+from underworlds.tools.primitives_3d import Box
+
+import logging; logger = logging.getLogger("underworlds.set_camera")
+logging.basicConfig(level=logging.INFO)
+
+if __name__ == "__main__":
+
+    import argparse
+    parser = argparse.ArgumentParser(description="Underworlds Camera setter: associate a camera to a given node (or set thereof) by creating a new CAMERA node and parenting it")
+    parser.add_argument("world", help="Underworlds world to process")
+    parser.add_argument("regex", help="A regex that match the desired node(s) names")
+    parser.add_argument("rot_axis", default="x",help="Rotation axis (x, y or z)")
+    parser.add_argument("rotation", default="0",help="Rotation applied to the camera node axis (in deg)")
+    args = parser.parse_args()
+
+    axis={}
+    axis["x"]=numpy.array([1.0, 0.0, 0.0])
+    axis["y"]=numpy.array([0.0, 1.0, 0.0])
+    axis["z"]=numpy.array([0.0, 0.0, 1.0])
+    with underworlds.Context("Camera setter") as ctx:
+
+        scene = ctx.worlds[args.world].scene
+
+        new_nodes = []
+
+        for node in scene.nodes:
+            if re.match(args.regex, node.name):
+                logger.info("Creating a CAMERA node for <%s>" % str(node))
+                camera_node = Node()
+                camera_node.type = CAMERA
+                #mesh_node.cad = mesh_ids
+                camera_node.transformation=transformations.rotation_matrix(math.radians(int(args.rotation)),axis[args.rot_axis],None)
+                camera_node.horizontalfov=49.13434
+                camera_node.aspect=1.33333
+                camera_node.clipplanenear = 0.1
+                camera_node.clipplanefar =  25
+                camera_node.name = "camera_" + node.name
+                camera_node.parent = node.id
+                new_nodes.append(camera_node)
+
+        for node in new_nodes:
+            scene.nodes.append(node)
+
+
