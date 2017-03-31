@@ -13,14 +13,17 @@ from underworlds.tools.primitives_3d import Box
 import logging; logger = logging.getLogger("underworlds.set_camera")
 logging.basicConfig(level=logging.INFO)
 
+DEFAULT_CLIP_PLANE_NEAR = 0.001
+DEFAULT_CLIP_PLANE_FAR = 1000.0
+
 if __name__ == "__main__":
 
     import argparse
     parser = argparse.ArgumentParser(description="Underworlds Camera setter: associate a camera to a given node (or set thereof) by creating a new CAMERA node and parenting it")
     parser.add_argument("world", help="Underworlds world to process")
     parser.add_argument("regex", help="A regex that match the desired node(s) names")
-    parser.add_argument("rot_axis", default="x",help="Rotation axis (x, y or z)")
-    parser.add_argument("rotation", default="0",help="Rotation applied to the camera node axis (in deg)")
+    parser.add_argument("-r","--rot",nargs='?', default="0.0_x",help="Rotation from axis (in deg), <float_value>_<axis> example: 90.0_x or 90.0_z")
+    parser.add_argument("-f","--fov",nargs='?', default="50.0", help="Horizontal field of view of the camera (in deg)")
     args = parser.parse_args()
 
     axis={}
@@ -38,12 +41,12 @@ if __name__ == "__main__":
                 logger.info("Creating a CAMERA node for <%s>" % str(node))
                 camera_node = Node()
                 camera_node.type = CAMERA
-                #mesh_node.cad = mesh_ids
-                camera_node.transformation=transformations.rotation_matrix(math.radians(int(args.rotation)),axis[args.rot_axis],None)
-                camera_node.horizontalfov=49.13434
+                angle=math.radians(float(args.rot.split("_")[0]))
+                camera_node.transformation=transformations.rotation_matrix(angle,axis[args.rot.split("_")[1]],None)
+                camera_node.horizontalfov=math.radians(float(args.fov))
                 camera_node.aspect=1.33333
-                camera_node.clipplanenear = 0.1
-                camera_node.clipplanefar =  25
+                camera_node.clipplanenear = DEFAULT_CLIP_PLANE_NEAR
+                camera_node.clipplanefar =  DEFAULT_CLIP_PLANE_FAR
                 camera_node.name = "camera_" + node.name
                 camera_node.parent = node.id
                 new_nodes.append(camera_node)
