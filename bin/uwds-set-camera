@@ -7,8 +7,6 @@ import numpy
 import underworlds
 from underworlds.helpers import transformations
 from underworlds.types import CAMERA,Node
-from underworlds.tools.loader import ModelLoader
-from underworlds.tools.primitives_3d import Box
 
 import logging; logger = logging.getLogger("underworlds.set_camera")
 logging.basicConfig(level=logging.INFO)
