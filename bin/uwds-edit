@@ -1,0 +1,54 @@
+#!/usr/bin/env python
+#-*- coding: UTF-8 -*-
+
+import re
+import os
+import underworlds
+from underworlds.helpers import transformations
+from underworlds.types import MESH, Node
+from underworlds.tools.loader import ModelLoader
+from underworlds.tools.primitives_3d import Box
+
+import logging; logger = logging.getLogger("underworlds.edit")
+logging.basicConfig(level=logging.INFO)
+
+if __name__ == "__main__":
+
+    import argparse
+    parser = argparse.ArgumentParser(description="Underworlds editor : The swiss army knife for editing")
+
+    subparsers = parser.add_subparsers()
+
+    parent = subparsers.add_parser("parent", help="Parent the given node")
+    parent.add_argument("world", help="The underworlds world to process")
+    parent.add_argument("parent",help="The desired parent node")
+    parent.add_argument("child",help="The desired child node to parent")
+
+    add_node = subparsers.add_parser("add-node", help="Add the given node")
+    add_node.add_argument("world", help="The underworlds world to process")
+    add_node.add_argument("node",help="The desired node to add")
+
+    rm_node = subparsers.add_parser("rm-node", help="Remove the given node")
+    rm_node.add_argument("world", help="The underworlds world to process")
+    rm_node.add_argument("node",help="The desired node to remove")
+
+    add_mesh = subparsers.add_parser("add-mesh", help="Add the given mesh to the given node")
+    add_mesh.add_argument("world", help="The underworlds world to process")
+    add_node.add_argument("node",help="The desired node to edit")
+    add_mesh.add_argument("model",help="The desired model to add, or box_<x>_<y>_<z> to add a box of the given size")
+
+    rm_mesh = subparsers.add_parser("rm-mesh", help="Remove the mesh to the given node")
+    rm_mesh.add_argument("world", help="The underworlds world to process")
+    rm_node.add_argument("node",help="The desired node to remove the mesh")
+
+    transform = subparsers.add_parser("transform", help="Modifiy the transformation of the given node")
+    transform.add_argument("world", help="The underworlds world to process")
+    transform.add_argument("node",help="The desired node to edit")
+    transform.add_argument("transform",help="The desired transform <x>_<y>_<z>_<rx>_<ry>_<rz>")
+
+    args = parser.parse_args()
+
+    with underworlds.Context("Parent editor") as ctx:
+    	pass #TODO
+
+
