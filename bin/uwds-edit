@@ -174,7 +174,6 @@ if __name__ == "__main__":
                                 new_node=node
                                 new_node.transformation=concatenate_matrices(t,r)
                                 updated_nodes.append(new_node)
-                                pass
 
             for node in updated_nodes:
                 target.scene.nodes.update(node)
