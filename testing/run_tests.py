@@ -100,7 +100,8 @@ import nodes, \
        topology, \
        visibility, \
        basic_server_interaction, \
-       model_loading
+       model_loading, \
+       spatial_relations_test
 
 modules = [
     nodes, \
@@ -109,7 +110,8 @@ modules = [
     #timeline, \ # not passing -- timeline functions not implemented with gRPC
     topology, \
     basic_server_interaction, \
-    model_loading]
+    model_loading, \
+    spatial_relations_test]
 
 # add the tests which require OpenGL support
 if not nogl:
